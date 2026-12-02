@@ -84,24 +84,16 @@ services:
     networks:
       - kafka-net
 
-  rabbitmq:
-    image: rabbitmq:3-management-alpine
-    restart: unless-stopped
-    ports:
-      - "15672:15672"
-    networks:
-      - kafka-net
-
   # --- MICROSERVICIOS ADMIN DE MENSAJERÍA ---
   rabbit-admin-service:
     build: ./rabbit-admin-service
     restart: always
     environment:
       - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m
-      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_ADDRESSES=rabbit1:5672,rabbit2:5672,rabbit3:5672
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-colegio-ohiggins-internal-2024}
     depends_on:
-      - rabbitmq
+      - rabbit1
     networks:
       - kafka-net
 
@@ -124,13 +116,13 @@ services:
     environment:
       - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m
       - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka-1:29092,kafka-2:29092,kafka-3:29092
-      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_ADDRESSES=rabbit1:5672,rabbit2:5672,rabbit3:5672
       - RABBIT_ADMIN_SERVICE_URL=http://rabbit-admin-service:8084
       - KAFKA_ADMIN_SERVICE_URL=http://kafka-admin-service:8085
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-colegio-ohiggins-internal-2024}
     depends_on:
       - kafka-1
-      - rabbitmq
+      - rabbit1
       - rabbit-admin-service
       - kafka-admin-service
     networks:
@@ -142,13 +134,13 @@ services:
     environment:
       - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m
       - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka-1:29092,kafka-2:29092,kafka-3:29092
-      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_ADDRESSES=rabbit1:5672,rabbit2:5672,rabbit3:5672
       - RABBIT_ADMIN_SERVICE_URL=http://rabbit-admin-service:8084
       - KAFKA_ADMIN_SERVICE_URL=http://kafka-admin-service:8085
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-colegio-ohiggins-internal-2024}
     depends_on:
       - kafka-1
-      - rabbitmq
+      - rabbit1
       - rabbit-admin-service
       - kafka-admin-service
     networks:
@@ -160,13 +152,13 @@ services:
     environment:
       - JAVA_TOOL_OPTIONS=-Xms128m -Xmx256m
       - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka-1:29092,kafka-2:29092,kafka-3:29092
-      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_ADDRESSES=rabbit1:5672,rabbit2:5672,rabbit3:5672
       - RABBIT_ADMIN_SERVICE_URL=http://rabbit-admin-service:8084
       - KAFKA_ADMIN_SERVICE_URL=http://kafka-admin-service:8085
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-colegio-ohiggins-internal-2024}
     depends_on:
       - kafka-1
-      - rabbitmq
+      - rabbit1
       - rabbit-admin-service
       - kafka-admin-service
     networks:
